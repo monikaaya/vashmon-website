@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vashmon Technology Services</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+       body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1180px;
+            margin: auto;
+        }
+       nav {
+            background: #081b33;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+        }
+
+        .navbar {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 22px;
+        }
+         .brand-text h2 {
+            font-size: 20px;
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            font-size: 12px;
+            color: #a5c7ee;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 26px;
+        }
+
+        .nav-links a {
+            color: #dbeafe;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .hero {
+            min-height: 620px;
+            color: white;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(rgba(5, 22, 45, 0.89), rgba(7, 35, 68, 0.86)),
+                linear-gradient(135deg, #0f2f57, #0b5fa5);
+        }
+
+        .hero-content {
+            max-width: 760px;
+            padding: 90px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.25);
+            border: 1px solid rgba(147, 197, 253, 0.45);
+            padding: 8px 16px;
+            border-radius: 30px;
+            color: #dbeafe;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.1;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: #d5e5f7;
+            max-width: 680px;
+            margin-bottom: 34px;
+        }.buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-outline {
+            border: 1px solid #93c5fd;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-title span {
+            color: #2563eb;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .section-title h2 {
+            font-size: 38px;
+            margin: 8px 0 12px;
+            color: #0f2745;
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: auto;
+            color: #64748b;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            border: 1px solid #e5eaf1;
+            box-shadow: 0 7px 25px rgba(15, 39, 69, 0.07);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 34px rgba(15, 39, 69, 0.13);
+        }
+
+        .icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 10px;
+            background: #eaf2ff;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            color: #102a49;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .about {
+            background: #eef4fa;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-card {
+            background: #0b2442;
+            color: white;
+            border-radius: 18px;
+            padding: 45px;
+            box-shadow: 0 18px 40px rgba(11, 36, 66, 0.18);
+        }
+        .about-card h3 {
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+
+        .about-card p {
+            color: #cbdbea;
+            margin-bottom: 25px;
+        }
+
+        .feature {
+            display: flex;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .check {
+            color: #4ade80;
+            font-weight: bold;
+        }
+        .about-text h2 {
+            font-size: 38px;
+            color: #0f2745;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #64748b;
+            margin-bottom: 18px;
+        }
+
+        .status-section {
+            background: #071a31;
+            color: white;
+        }
+        .status-section .section-title h2,
+        .status-section .section-title p {
+            color: white;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+
+        .status-card {
+            background: #0e2b4e;
+            border: 1px solid #1e4773;
+            padding: 24px 18px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            display: inline-block;
+            background: #22c55e;
+            border-radius: 50%;
+            margin-right: 7px;
+            box-shadow: 0 0 10px #22c55e;
+        }
+        .status-card h4 {
+            margin-bottom: 8px;
+        }
+
+        .status-card p {
+            color: #8ee6ac;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, #2563eb, #0f5da9);
+            color: white;
+            border-radius: 16px;
+            padding: 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .contact-box h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .contact-box p {
+            color: #dbeafe;
+        }
+
+        footer {
+            background: #051426;
+            color: #aabed4;
+            padding: 28px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+             }
+             .hero h1 {
+                font-size:43px;
+             }
+             .services-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+             .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .status-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+             .contact-box,
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 35px;
+            }
+            .services-grid,
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title h2 {
+                font-size: 30px;
+            }
+          }
+    </style>
+</head>
+
+<body>
+  <nav>
+    <div class="container navbar">
+        <div class="brand">
+            <div class="logo">V</div>
+
+            <div class="brand-text">
+                <h2>Vashmon Technologies</h2>
+                <span>Secure IT Solutions</span>
+            </div>
+        </div>
+          <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#status">System Status</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <div class="badge">Enterprise Infrastructure and Cybersecurity</div>
+      <h1>
+                Building secure and reliable
+                <span>technology solutions.</span>
+            </h1>
+         <p>
+                Vashmon Technology Services provides secure infrastructure,
+                identity management, cloud deployment, email services,
+                file services and centralized security monitoring.
+            </p>
+           <div class="buttons">
+                <a class="btn btn-primary" href="#services">Explore Our Services</a>
+                <a class="btn btn-outline" href="#status">View System Status</a>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section" id="services">
+    <div class="container">
+        <div class="section-title">
+            <span>Our Services</span>
+            <h2>Enterprise IT solutions</h2>
+            <p>
+                Securely designed services that support identity,
+                communication, data protection and infrastructure visibility.
+            </p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="icon"></div>
+             <h3>Identity Management</h3>
+                <p>
+                    Active Directory, DNS, domain authentication and Group Policy
+                    provide centralized control of users and computers.
+                </p>
+            </div>
+           <div class="service-card">
+            <div class="icon"></div>
+            <h3>Secure File Services</h3>
+                <p>
+                    Department shares, private home folders and group-based
+                    access controls protect organizational information.
+                </p>
+            </div>
+             <div class="service-card">
+             <div class="icon"></div>
+              <h3>Email Services</h3>
+                <p>
+                    Reliable internal email services powered by Postfix,
+                    Dovecot, Roundcube and directory-based authentication.
+                </p>
+            </div>
+             <div class="service-card">
+             <div class="icon"></div>
+             <h3>Security Monitoring</h3>
+                <p>
+                    Wazuh provides centralized security visibility, endpoint
+                    monitoring, event analysis and threat detection.
+                </p>
+            </div>
+            <div class="service-card">
+            <div class="icon"></div>
+            <h3>Infrastructure Monitoring</h3>
+                <p>
+                    Checkmk monitors server health, availability, services and
+                    network performance across the environment.
+                </p>
+            </div>
+
+            <div class="service-card">
+            <div class="icon"></div>
+            <h3>Cloud Deployment</h3>
+                <p>
+                    GitHub and Vercel enable version control, automated
+                    deployment and modern CI/CD workflows.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="section about" id="about">
+    <div class="container about-grid">
+
+        <div class="about-card">
+            <h3>Secure by design</h3>
+
+            <p>
+                Our infrastructure separates internal and public services
+                while using controlled access, centralized DNS and secure
+                Tailscale connectivity.
+            </p>
+            <div class="feature">
+               <span class="check"></span>
+               <span>Secure remote connectivity through Tailscale</span>
+            </div>
+
+             <div class="feature">
+             <span class="check"></check>
+             <span>Continuous infrastructure monitoring</span>
+            </div>
+
+            <div class="feature">
+             <span class="check"></span>
+              <span>Automated cloud deployment workflow</span>
+            </div>
+        </div>
+        <div class="about-text">
+            <h2>Technology built for reliability and security</h2>
+
+            <p>
+                Vashmon Technology Services is focused on designing and
+                maintaining a secure enterprise environment that supports
+                employees, business operations and organizational growth.
+            </p>
+          <p>
+                The environment integrates Windows Active Directory,
+                Ubuntu services, secure networking, monitoring platforms and
+                cloud technologies into one connected infrastructure.
+            </p>
+
+            <a class="btn btn-primary" href="#contact">Contact Our Team</a>
+        </div>
+      </div>
+</section>
+
+<section class="section status-section" id="status">
+    <div class="container">
+
+        <div class="section-title">
+            <span>Live Infrastructure</span>
+            <h2>System status</h2>
+            <p>Current operational status of core enterprise services.</p>
+        </div>
+      <div class="status-grid">
+
+            <div class="status-card">
+                <h4>Active Directory</h4>
+                <p><span class="status-dot"></span>Operational</p>
+            </div>
+
+            <div class="status-card">
+                <h4>File Server</h4>
+                <p><span class="status-dot"></span>Operational</p>
+            </div>
+
+            <div class="status-card">
+                <h4>Email Server</h4>
+                <p><span class="status-dot"></span>Operational</p>
+            </div>
+         <div class="status-card">
+                <h4>Monitoring</h4>
+                <p><span class="status-dot"></span>Operational</p>
+            </div>
+
+            <div class="status-card">
+                <h4>Web Services</h4>
+                <p><span class="status-dot"></span>Operational</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="section" id="contact">
+    <div class="container">
+
+        <div class="contact-box">
+            <div>
+                <h2>Need secure technology solutions?</h2>
+                <p>
+                    Contact the Vashmon Technology Services infrastructure team.
+                </p>
+            </div>
+
+            <a class="btn btn-outline" href="mailto:info@vashmon.com">
+                info@vashmon.com
+            </a>
+        </div>
+<footer>
+    <div class="container footer-content">
+        <p>
+            <strong>Vashmon Technology Services</strong><br>
+            Secure Enterprise Infrastructure
+        </p>
+        <p>
+         .2026 Vashmon Technology Services. All rights reserved.
+         </p>
+        </div>
+</footer>
+</body>
+</html>
